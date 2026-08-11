@@ -1,0 +1,303 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/MainMenu.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/fa-solid-900.ttf" id="2_fa_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Impact.ttf" id="3_impact_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/GolosText-Regular.ttf" id="4_golos_reg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Montserrat-Bold.ttf" id="5_montserrat_bold"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.07, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="TitleBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MainTitle" type="Label" parent="MarginContainer/VBoxContainer/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_fonts/font = ExtResource("3_impact_font")
+theme_override_font_sizes/font_size = 72
+text = "NO SUCH NUMBER"
+
+[node name="SubTitle" type="Label" parent="MarginContainer/VBoxContainer/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 20
+text = "Номер не существует"
+
+[node name="MenuButtons" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 14
+
+[node name="NewGameBtn" type="Button" parent="MarginContainer/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 18
+text = "Новая игра"
+alignment = 0
+
+[node name="LoadBtn" type="Button" parent="MarginContainer/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 18
+text = "Загрузить"
+alignment = 0
+
+[node name="SettingsBtn" type="Button" parent="MarginContainer/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 18
+text = "Настройки"
+alignment = 0
+
+[node name="ArchiveBtn" type="Button" parent="MarginContainer/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 18
+text = "Архив концовок"
+alignment = 0
+
+[node name="QuitBtn" type="Button" parent="MarginContainer/VBoxContainer/MenuButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 18
+text = "Выход"
+alignment = 0
+
+[node name="SettingsModal" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="SettingsModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.88)
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalBox" type="VBoxContainer" parent="SettingsModal/CenterContainer"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="ModalTitle" type="Label" parent="SettingsModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.98, 0.99, 1)
+theme_override_fonts/font = ExtResource("3_impact_font")
+theme_override_font_sizes/font_size = 36
+text = "НАСТРОЙКИ"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="SettingsModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 18
+columns = 2
+
+[node name="ModeLabel" type="Label" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 18
+text = "Режим экрана:"
+
+[node name="ModeSelectBtn" type="OptionButton" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 16
+item_count = 3
+selected = 0
+popup/item_0/text = "Оконный"
+popup/item_0/id = 0
+popup/item_1/text = "Полноэкранный"
+popup/item_1/id = 1
+popup/item_2/text = "Без рамок"
+popup/item_2/id = 2
+
+[node name="ResLabel" type="Label" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 18
+text = "Разрешение:"
+
+[node name="ResSelectBtn" type="OptionButton" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 16
+item_count = 4
+selected = 0
+popup/item_0/text = "1920 × 1080"
+popup/item_0/id = 0
+popup/item_1/text = "1600 × 900"
+popup/item_1/id = 1
+popup/item_2/text = "1366 × 768"
+popup/item_2/id = 2
+popup/item_3/text = "1280 × 720"
+popup/item_3/id = 3
+
+[node name="VSyncLabel" type="Label" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 18
+text = "Вертикальная синхронизация:"
+
+[node name="VSyncToggleBtn" type="CheckButton" parent="SettingsModal/CenterContainer/ModalBox/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 16
+
+[node name="Spacer" type="Control" parent="SettingsModal/CenterContainer/ModalBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="SettingsButtons" type="HBoxContainer" parent="SettingsModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ApplySettingsBtn" type="Button" parent="SettingsModal/CenterContainer/ModalBox/SettingsButtons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 16
+text = "Применить"
+
+[node name="CloseSettingsBtn" type="Button" parent="SettingsModal/CenterContainer/ModalBox/SettingsButtons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 16
+text = "Закрыть"
+
+[node name="QuitConfirmModal" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="QuitConfirmModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.85)
+
+[node name="CenterContainer" type="CenterContainer" parent="QuitConfirmModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalBox" type="VBoxContainer" parent="QuitConfirmModal/CenterContainer"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ModalTitle" type="Label" parent="QuitConfirmModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.98, 0.99, 1)
+theme_override_fonts/font = ExtResource("3_impact_font")
+theme_override_font_sizes/font_size = 32
+text = "ВЫХОД ИЗ ИГРЫ"
+horizontal_alignment = 1
+
+[node name="ModalMsg" type="Label" parent="QuitConfirmModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.76, 0.82, 1)
+theme_override_fonts/font = ExtResource("4_golos_reg")
+theme_override_font_sizes/font_size = 18
+text = "Вы уверены, что хотите выйти?"
+horizontal_alignment = 1
+
+[node name="ModalButtons" type="HBoxContainer" parent="QuitConfirmModal/CenterContainer/ModalBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ConfirmQuitBtn" type="Button" parent="QuitConfirmModal/CenterContainer/ModalBox/ModalButtons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 16
+text = "Да, выйти"
+
+[node name="CancelQuitBtn" type="Button" parent="QuitConfirmModal/CenterContainer/ModalBox/ModalButtons"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fa_font")
+theme_override_font_sizes/font_size = 16
+text = "Отмена"
